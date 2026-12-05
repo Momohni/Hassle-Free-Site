@@ -69,10 +69,10 @@ def page(slug, title, desc, body, ld=None, h_current=None):
 <a class="skip" href="#main">Skip to main content</a>
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="index.html" aria-label="{NAME} home"><img src="assets/img/logo.webp" alt="{NAME} logo" width="85" height="48"></a>
+  <a class="brand" href="index.html" aria-label="{NAME} home"><img src="assets/img/logo-mark.webp" alt="" width="56" height="56"><span class="brand-txt"><span class="brand-name">{NAME}</span><span class="brand-tag">{SLOGAN}</span></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">{icon("menu", "ic")}Menu</button>
   <nav class="nav" id="site-nav" aria-label="Main">{nav}
-   <a class="tel" href="tel:{PHONE_E164}">{icon("phone", "ic")}<span>{PHONE}</span></a>
+   <a class="tel" href="tel:{PHONE_E164}" aria-label="Call {PHONE}">{icon("phone", "ic")}<span>{PHONE}</span></a>
    <a class="btn btn-main" href="book.html">Book a service</a>
   </nav>
  </div>
@@ -520,7 +520,7 @@ def questions():
 
 def chat_kb():
     """Facts the chat assistant may use. Generated from data.py so prices never drift."""
-    kb = dict(name=NAME, phone=PHONE, phoneE164=PHONE_E164, email=EMAIL, hours=HOURS, logo="assets/img/logo.webp",
+    kb = dict(name=NAME, phone=PHONE, phoneE164=PHONE_E164, email=EMAIL, hours=HOURS, logo="assets/img/logo-mark.webp",
               preview=PREVIEW, endpoint=CHAT_ENDPOINT,
               services=[{k: s[k] for k in ("id", "name", "price", "minimum", "extra", "blurb", "note")} for s in SERVICES],
               plans=[{k: p[k] for k in ("name", "price", "limit")} for p in PLANS])

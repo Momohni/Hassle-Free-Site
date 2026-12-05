@@ -56,7 +56,7 @@ for p in PAGES:
 css = open(os.path.join(ROOT, "assets/site.css")).read()
 js = open(os.path.join(ROOT, "assets/site.js")).read()
 chatjs = "window.HF_BUNDLE=true;\n" + open(os.path.join(SRC, "chat-kb.js")).read() + open(os.path.join(ROOT, "assets/chat-widget.js")).read()
-chatjs = chatjs.replace("assets/img/logo.webp", b64("assets/img/logo.webp", "image/webp"))
+chatjs = chatjs.replace("assets/img/logo-mark.webp", b64("assets/img/logo-mark.webp", "image/webp"))
 router = r'''{
   const views=[...document.querySelectorAll('.view')];
   const navLinks=[...document.querySelectorAll('#site-nav a')];

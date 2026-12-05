@@ -17,7 +17,7 @@
   box.className = 'chat'; box.id = 'hf-chat'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false'); box.setAttribute('aria-labelledby', 'hf-chat-title');
   box.innerHTML = `
-   <div class="chat-head"><span class="av"><img src="${KB.logo}" alt="" width="30" height="17"></span>
+   <div class="chat-head"><span class="av"><img src="${KB.logo}" alt="" width="30" height="30"></span>
     <div><h2 id="hf-chat-title">Hassle-Free assistant</h2><p>Answers about our services, or book a call</p></div>
     <button type="button" class="chat-x" aria-label="Close chat">${ICON}<path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
    <p class="chat-note">Automated assistant, not a person. Please don't share medical, card or bank details here. In an emergency, call 911.</p>

@@ -349,3 +349,16 @@ body{font-size:1rem}
 @media(prefers-reduced-motion:reduce){.motion .chat-fab,.motion .chat,.motion .msg{animation:none}.typing i{animation:none}}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .brand img{width:auto;height:clamp(44px,2.6vw,72px)}
+
+/* ===== header brand: the logo's check mark + the business name as a large wordmark ===== */
+.brand{display:flex;align-items:center;gap:clamp(10px,.8vw,16px);text-decoration:none;margin-right:auto}
+.brand img{width:clamp(46px,3.2vw,72px);height:auto;flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1}
+.brand-name{font:800 clamp(1.25rem,1.6vw,2.1rem)/1.05 Jakarta,Inter,sans-serif;color:var(--green);letter-spacing:-.02em;white-space:nowrap}
+.brand-tag{margin-top:.3em;font:600 clamp(.72rem,.75vw,.95rem)/1.2 Inter,sans-serif;color:var(--gold-ink);letter-spacing:.01em;white-space:nowrap}
+.brand:hover .brand-name{color:var(--green2)}
+.motion .brand img{animation:pop .7s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:1180px) and (min-width:901px){.brand-tag{display:none}.nav{gap:14px}}
+@media(max-width:420px){.brand-name{font-size:1.08rem}.brand-tag{font-size:.68rem}.brand img{width:40px}}
+@media(max-width:350px){.brand-tag{display:none}}
+@media(max-width:1180px) and (min-width:901px){.nav{flex-wrap:nowrap;gap:2px}.nav a{padding-left:9px;padding-right:9px;white-space:nowrap}.top .tel span{display:none}.top .tel{padding-left:10px;padding-right:10px}}
