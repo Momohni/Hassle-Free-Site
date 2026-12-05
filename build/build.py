@@ -203,7 +203,7 @@ def home():
    <img class="p2" src="assets/img/grocery-640.webp" width="640" height="640" alt="A team member holding a paper bag of fresh groceries" loading="lazy">
    <div class="tagp t2 float">{icon("pill","ic")}<span><small>Pharmacy pickup</small><b>from $45</b></span></div>
    <div class="tagp t1 float d2">{icon("package","ic")}<span><small>Package Hub</small><b>from $10/mo</b></span></div>
-   <div class="tagp t3 float d3">{icon("home","ic")}<span><small>House cleaning</small><b>from $150</b></span></div>
+   <div class="tagp t3 float d3">{icon("home","ic")}<span><small>House cleaning</small><b>from {money(SERVICES[5]["price"])}</b></span></div>
   </div>
  </div>
  </div>

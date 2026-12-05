@@ -166,17 +166,17 @@
       ok && ok.focus(); return;
     }
     err.textContent = ''; ok.disabled = true;
-    const payload = { type: flow.kind, ...flow.data, page: location.href, sentAt: new Date().toISOString() }; delete payload.dayObj;
+    const F = flow; flow = null; // keep this request's answers even after the chat moves on
+    const payload = { type: F.kind, ...F.data, page: location.href, sentAt: new Date().toISOString() }; delete payload.dayObj;
     // At launch: POST payload to the form/booking endpoint (KB.endpoint), which emails the owner and the visitor.
-    const done = () => bot(flow.kind === 'call'
-      ? `Done! We've got your call request for ${esc(flow.data.day)} at ${esc(flow.data.time)}. You'll get an email at ${esc(flow.data.email)} confirming the time. If that slot is taken, we'll offer the closest one.`
-      : `Thanks, ${esc(flow.data.name)}! Your message is in. We'll reply to ${esc(flow.data.email)}.`, [['Ask something else', menu]]);
+    const done = () => bot(F.kind === 'call'
+      ? `Done! We've got your call request for ${esc(F.data.day)} at ${esc(F.data.time)}. You'll get an email at ${esc(F.data.email)} confirming the time. If that slot is taken, we'll offer the closest one.`
+      : `Thanks, ${esc(F.data.name)}! Your message is in. We'll reply to ${esc(F.data.email)}.`, [['Ask something else', menu]]);
     if (KB.endpoint) fetch(KB.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
       .then(r => { if (!r.ok) throw 0; done(); })
-      .catch(() => bot(`Sorry, that didn't send. Please call ${link('tel:' + KB.phoneE164, KB.phone)} or email ${link('mailto:' + KB.email, KB.email)}.`, [['Try again', send], ['Menu', menu]]));
+      .catch(() => bot(`Sorry, that didn't send. Please call ${link('tel:' + KB.phoneE164, KB.phone)} or email ${link('mailto:' + KB.email, KB.email)}.`, [['Try again', () => { flow = F; send(); }], ['Menu', menu]]));
     else if (KB.preview) { say('<em>Preview: nothing is sent yet. At launch this goes to the owner\'s email and booking calendar.</em>'); done(); }
     else bot(`Online requests aren't switched on yet. Please call ${link('tel:' + KB.phoneE164, KB.phone)} or email ${link('mailto:' + KB.email, KB.email)} and we'll set it up.`, [['Menu', menu]]);
-    flow = null;
   }
 
   form.addEventListener('submit', e => {

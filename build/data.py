@@ -49,7 +49,7 @@ SERVICES = [
       includes=["Pickup and return", "Your care instructions passed on", "Receipt for laundromat charges"],
       note="Laundromat and dry-cleaning charges are separate from our fee."),
  dict(id="home-cleaning", icon="home", name="Residential House Cleaning",
-      price=150, minimum="2 hour minimum", extra="$75 per additional hour",
+      price=175, minimum="2 hour minimum", extra="$75 per additional hour",
       blurb="Light housekeeping for your home: kitchens, bathrooms, floors, dusting and trash.",
       includes=["Sweeping, mopping and vacuuming", "Kitchen and bathroom surfaces", "Dusting and taking out household trash"],
       note="Final price depends on the size and condition of the home and the services requested. We confirm it before we start."),

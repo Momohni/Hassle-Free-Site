@@ -104,7 +104,7 @@ python3 bundle.py                      # preview/index.html (uses preview-src/ +
 | Package Pickup & Drop-Off | $35 | 1-hour minimum | $15 per hour |
 | Grocery & Personal Shopping | $45 | 1-hour minimum | $15 per hour |
 | Laundry Pickup & Drop-Off | $40 | 1-hour minimum | $15 per hour |
-| Residential House Cleaning | $150 | 2-hour minimum | $75 per hour |
+| Residential House Cleaning | $175 | 2-hour minimum | $75 per hour |
 | Commercial / After-Hours Cleaning | $350 | 2-hour minimum | $175 per hour |
 | Hair Care Treatment & Wash | $25 | non-refundable booking fee | treatment price confirmed when booking |
 
